@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>code.webprject School — Modern Education</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'Inter', 'sans-serif'] },
+          colors: {
+            primary: "#1d4ed8",
+            accent: "#3b82f6",
+            dark: "#0f172a",
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+</head>
+
+<body class="bg-slate-50 text-slate-700 font-sans">
+
+<!-- NAVBAR FLOATING -->
+<header class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] md:w-[80%] z-50">
+  <nav id="nav"
+       class="backdrop-blur-xl bg-white/80 border border-white/40 shadow-lg rounded-2xl px-6 py-3 flex items-center justify-between transition">
+    <a href="#" class="font-bold text-primary text-lg">code.webprject School</a>
+
+    <button id="nav-toggle" class="md:hidden p-2 rounded-lg bg-white shadow">
+      <svg id="nav-icon-open" xmlns="http://www.w3.org/2000/svg"
+           class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+           stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg id="nav-icon-close" xmlns="http://www.w3.org/2000/svg"
+           class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24"
+           stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <ul id="nav-menu"
+        class="hidden md:flex gap-6 text-sm font-semibold text-slate-600">
+      <li><a href="#tentang" class="hover:text-primary">Tentang</a></li>
+      <li><a href="#program" class="hover:text-primary">Program</a></li>
+      <li><a href="#berita" class="hover:text-primary">Berita</a></li>
+      <li><a href="#ppdb" class="hover:text-primary">PPDB</a></li>
+      <li><a href="#kontak" class="hover:text-primary">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="nav-mobile"
+       class="hidden md:hidden bg-white shadow-xl rounded-2xl mt-3 p-4 border border-slate-100">
+    <ul class="flex flex-col gap-4 text-slate-700 font-semibold">
+      <li><a href="#tentang" class="hover:text-primary">Tentang</a></li>
+      <li><a href="#program" class="hover:text-primary">Program</a></li>
+      <li><a href="#berita" class="hover:text-primary">Berita</a></li>
+      <li><a href="#ppdb" class="hover:text-primary">PPDB</a></li>
+      <li><a href="#kontak" class="hover:text-primary">Kontak</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero"
+  class="pt-40 pb-32 bg-gradient-to-br from-primary via-blue-700 to-dark text-white relative overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 text-center space-y-6">
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-xl reveal">
+      Membangun Generasi Cerdas & Kreatif  
+    </h1>
+    <p class="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto reveal">
+      code.webprject School menghadirkan pengalaman belajar modern, teknologi terintegrasi, dan lingkungan yang menginspirasi.
+    </p>
+
+    <div class="flex justify-center gap-4 flex-wrap reveal">
+      <a href="#ppdb"
+         class="bg-white text-primary font-semibold px-8 py-3 rounded-full shadow-lg hover:bg-slate-100 transition">
+        Daftar PPDB
+      </a>
+      <a href="#tentang"
+         class="bg-white/20 border border-white/40 text-white px-8 py-3 rounded-full backdrop-blur hover:bg-white/30 transition">
+        Pelajari
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5 reveal parallax">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">
+          Tentang Kami
+        </h2>
+        <p class="text-slate-600 text-lg leading-relaxed">
+          Sekolah modern berbasis teknologi dengan pembelajaran kreatif, kolaboratif, dan berbasis proyek.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Kami percaya pendidikan harus relevan dengan dunia digital masa depan.
+        </p>
+      </div>
+
+      <div class="p-8 bg-white rounded-3xl shadow-xl border border-slate-100 space-y-6 reveal">
+        <div>
+          <h3 class="text-xl font-bold text-primary">Visi</h3>
+          <p class="text-slate-600 mt-1">
+            Menjadi sekolah unggulan berbasis teknologi dan karakter.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-primary">Misi</h3>
+          <ul class="text-slate-600 space-y-1 mt-2">
+            <li>• Pembelajaran teknologi modern</li>
+            <li>• Pengembangan karakter & leadership</li>
+            <li>• Lingkungan aman, kreatif & menyenangkan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program" class="py-24 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-6 text-center space-y-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 reveal">Program Unggulan</h2>
+    <p class="text-slate-600 max-w-2xl mx-auto reveal">
+      Program unggulan untuk mengasah kemampuan akademik, teknologi, dan karakter.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8 pt-8">
+      <div class="p-8 bg-white rounded-3xl shadow-xl border card-animate">
+        <h3 class="text-primary font-bold text-xl">Sains & Teknologi</h3>
+        <p class="text-slate-600 mt-2">Pembelajaran sains dan coding modern.</p>
+      </div>
+
+      <div class="p-8 bg-white rounded-3xl shadow-xl border card-animate">
+        <h3 class="text-primary font-bold text-xl">Bahasa & Komunikasi</h3>
+        <p class="text-slate-600 mt-2">Bahasa Indonesia, Inggris & public speaking.</p>
+      </div>
+
+      <div class="p-8 bg-white rounded-3xl shadow-xl border card-animate">
+        <h3 class="text-primary font-bold text-xl">Karakter & Leadership</h3>
+        <p class="text-slate-600 mt-2">Pembentukan karakter & kepemimpinan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BERITA -->
+<section id="berita" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 text-center mb-16 reveal">
+      Berita & Pengumuman
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 bg-white rounded-3xl shadow-xl border card-animate">
+        <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-xs font-bold">Pengumuman</span>
+        <h3 class="font-bold text-lg text-slate-900">PPDB 2025 Resmi Dibuka</h3>
+        <p class="text-sm text-slate-600">Pendaftaran siswa baru resmi dibuka.</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-3xl shadow-xl border card-animate">
+        <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-xs font-bold">Kegiatan</span>
+        <h3 class="font-bold text-lg text-slate-900">Seminar Literasi Digital</h3>
+        <p class="text-sm text-slate-600">Pembelajaran keamanan internet untuk siswa.</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-3xl shadow-xl border card-animate">
+        <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-xs font-bold">Prestasi</span>
+        <h3 class="font-bold text-lg text-slate-900">Juara Sains Kota</h3>
+        <p class="text-sm text-slate-600">Siswa meraih juara 1 lomba sains kota.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri" class="py-24 bg-slate-50 reveal">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-10">Galeri Sekolah</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <img src="img/1.png" class="rounded-3xl h-60 object-cover shadow-xl">
+      <img src="img/1.png" class="rounded-3xl h-60 object-cover shadow-xl">
+      <img src="img/1.png" class="rounded-3xl h-60 object-cover shadow-xl">
+    </div>
+  </div>
+</section>
+
+<!-- PPDB -->
+<section id="ppdb" class="py-24 reveal">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 text-center mb-14">
+      Informasi PPDB
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="p-8 bg-white rounded-3xl shadow-xl border card-animate">
+        <h3 class="font-bold text-primary text-xl">Syarat Pendaftaran</h3>
+        <ul class="space-y-1 text-slate-600">
+          <li>• Akta Lahir</li>
+          <li>• Kartu Keluarga</li>
+          <li>• Foto 3x4</li>
+          <li>• Rapor 2 semester</li>
+        </ul>
+      </div>
+
+      <div class="p-8 bg-white rounded-3xl shadow-xl border card-animate">
+        <h3 class="font-bold text-primary text-xl">Pendaftaran Online</h3>
+        <p class="text-slate-600">Klik tombol di bawah untuk mengisi formulir.</p>
+        <a href="#" class="block w-full text-center bg-primary text-white font-semibold py-3 rounded-full hover:bg-blue-700 transition">
+          Isi Formulir Online
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="py-24 bg-slate-50 reveal">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 text-center mb-14">
+      Kontak & Lokasi
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="space-y-3 bg-white p-8 rounded-3xl shadow-xl border parallax">
+        <h3 class="font-bold text-primary text-xl">Alamat</h3>
+        <p>Jl. Pendidikan No. 123</p>
+
+        <h3 class="font-bold text-primary text-xl mt-4">Kontak</h3>
+        <p>0812-3456-7890</p>
+        <p>info@codewebprject.sch.id</p>
+
+        <h3 class="font-bold text-primary text-xl mt-4">Media Sosial</h3>
+        <p>@code.webproject</p>
+      </div>
+
+      <iframe
+        class="w-full h-64 md:h-80 rounded-3xl shadow-xl border-slate-200"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12..."
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-8 bg-white border-t border-slate-200 text-center text-sm text-slate-500">
+  © 2025 code.webprject School — All Rights Reserved
+</footer>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

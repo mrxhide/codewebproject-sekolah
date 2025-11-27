@@ -1,0 +1,17 @@
+/* Glow Modern di Hero */
+#hero::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 70%);
+  transform: translateX(-50%);
+  animation: floatingGlow 6s infinite ease-in-out alternate;
+}
+
+@keyframes floatingGlow {
+  0% { transform: translate(-50%, 0px); }
+  100% { transform: translate(-50%, 40px); }
+}
